@@ -1,0 +1,123 @@
+SQL> create table ishitha(id int,name varchar(10),age int);
+
+Table created.
+
+SQL> desc ishitha
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ID                                                 NUMBER(38)
+ NAME                                               VARCHAR2(10)
+ AGE                                                NUMBER(38)
+
+SQL> insert into ishitha values('1',ash','');
+ERROR:
+ORA-01756: quoted string not properly terminated
+
+
+SQL> insert into ishitha values('1','ash','10');
+
+1 row created.
+
+SQL> insert into ishitha values('2','raj','20');
+
+1 row created.
+
+SQL> insert into ishitha values('3','neha','30');
+
+1 row created.
+
+SQL> insert into ishitha values('4','shivani','25');
+
+1 row created.
+
+SQL> desc ishitha;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ID                                                 NUMBER(38)
+ NAME                                               VARCHAR2(10)
+ AGE                                                NUMBER(38)
+
+SQL> select *from ishitha;
+
+        ID NAME              AGE
+---------- ---------- ----------
+         1 ash                10
+         2 raj                20
+         3 neha               30
+         4 shivani            25
+
+SQL> delete from ishitha where name='ash';
+
+1 row deleted.
+
+SQL> select *from ishitha;
+
+        ID NAME              AGE
+---------- ---------- ----------
+         2 raj                20
+         3 neha               30
+         4 shivani            25
+
+SQL> update ishitha set id='1' where name='raj';
+
+1 row updated.
+
+SQL> select *from ishitha;
+
+        ID NAME              AGE
+---------- ---------- ----------
+         1 raj                20
+         3 neha               30
+         4 shivani            25
+
+SQL> alter table ishitha add gender varchar(10);
+
+Table altered.
+
+SQL> select *from ishitha;
+
+        ID NAME              AGE GENDER
+---------- ---------- ---------- ----------
+         1 raj                20
+         3 neha               30
+         4 shivani            25
+
+SQL> desc ishitha;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ID                                                 NUMBER(38)
+ NAME                                               VARCHAR2(10)
+ AGE                                                NUMBER(38)
+ GENDER                                             VARCHAR2(10)
+
+SQL> alter table ishitha drop column gender;
+
+Table altered.
+
+SQL> select *from ishitha;
+
+        ID NAME              AGE
+---------- ---------- ----------
+         1 raj                20
+         3 neha               30
+         4 shivani            25
+
+SQL> truncate table ishitha;
+
+Table truncated.
+
+SQL> select *from ishitha;
+
+no rows selected
+
+SQL> desc ishitha;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ID                                                 NUMBER(38)
+ NAME                                               VARCHAR2(10)
+ AGE                                                NUMBER(38)
+
+SQL> drop table ishitha;
+
+Table dropped.
+   

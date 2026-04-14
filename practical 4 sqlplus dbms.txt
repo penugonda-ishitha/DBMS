@@ -1,0 +1,173 @@
+
+Enter user-name: system
+Enter password:
+Last Successful login time: Tue Feb 17 2026 05:43:52 +05:30
+
+Connected to:
+Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
+
+SQL> Create table Employee(Employee_id int primary key,Name varchar(10),Department varchar(6),Salary int);
+
+Table created.
+
+SQL> insert into employee('001','Ishitha','Social','25000');
+insert into employee('001','Ishitha','Social','25000')
+                     *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword
+
+
+SQL> insert into employee values('001','Ishitha','Social','25000');
+
+1 row created.
+
+SQL> insert into employee values('002','Shivani','Sales','45000');
+
+1 row created.
+
+SQL> insert into employee values('003','Neha','Sales','50000');
+
+1 row created.
+
+SQL> insert into employee values('004','Utkarsh','Manager','100000');
+insert into employee values('004','Utkarsh','Manager','100000')
+                                            *
+ERROR at line 1:
+ORA-12899: value too large for column "SYSTEM"."EMPLOYEE"."DEPARTMENT" (actual:
+7, maximum: 6)
+
+
+SQL> insert into employee values('004','Utkarsh','HR','100000');
+
+1 row created.
+
+SQL> insert into employee values('005','Harsh','Social','75000');
+
+1 row created.
+
+SQL> insert into employee values('006','Arjun','Sales','86000');
+
+1 row created.
+
+SQL> select *from employe;
+select *from employe
+             *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+SQL> select *from employee;
+
+EMPLOYEE_ID NAME       DEPART     SALARY
+----------- ---------- ------ ----------
+          1 Ishitha    Social      25000
+          2 Shivani    Sales       45000
+          3 Neha       Sales       50000
+          4 Utkarsh    HR         100000
+          5 Harsh      Social      75000
+          6 Arjun      Sales       86000
+
+6 rows selected.
+
+SQL> select count(*) as total_employees from employee_id;
+select count(*) as total_employees from employee_id
+                                        *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+SQL> select count(*) as total_employees from employee;
+
+TOTAL_EMPLOYEES
+---------------
+              6
+
+SQL> select Avg(Salary) as Avg Salary from employee;
+select Avg(Salary) as Avg Salary from employee
+                          *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected
+
+
+SQL> select Avg(Salary) as Avg_Salary from employee;
+
+AVG_SALARY
+----------
+     63500
+
+SQL> select SUM(Salary) as Avg_Salary from employee;
+
+AVG_SALARY
+----------
+    381000
+
+SQL> select SUM(Salary) as Total_Salary from employee;
+
+TOTAL_SALARY
+------------
+      381000
+
+SQL> select MIN(Salary) as Min_Salary from employee;
+
+MIN_SALARY
+----------
+     25000
+
+SQL> select Max(Salary) as Max_Salary from employee;
+
+MAX_SALARY
+----------
+    100000
+SQL> select Max(Salary),Min(Salary) as Max_and_Min_Salary from Employee;
+
+MAX(SALARY) MAX_AND_MIN_SALARY
+----------- ------------------
+     100000              25000
+
+SQL> select depart,sum(Salary) as total_salary from Employee group by Depart;
+select depart,sum(Salary) as total_salary from Employee group by Depart
+                                                                 *
+ERROR at line 1:
+ORA-00904: "DEPART": invalid identifier
+
+
+SQL> select depart,sum(Salary) as total_salary from Employee group by Department;
+select depart,sum(Salary) as total_salary from Employee group by Department
+       *
+ERROR at line 1:
+ORA-00904: "DEPART": invalid identifier
+
+
+SQL> select department,sum(Salary) as total_salary from Employee group by Department;
+
+DEPART TOTAL_SALARY
+------ ------------
+Sales        181000
+Social       100000
+HR           100000
+
+SQL> select Max(Salary),Min(Salary) as Max_and_Min_Salary from Employee GROUP BY Department;
+
+MAX(SALARY) MAX_AND_MIN_SALARY
+----------- ------------------
+      86000              45000
+      75000              25000
+     100000             100000
+SQL> select department,count(*) as no_of_employees,avg(salary) as avg_salary,max(salary) as highest_salary from Employee group by department;
+
+DEPART NO_OF_EMPLOYEES AVG_SALARY HIGHEST_SALARY
+------ --------------- ---------- --------------
+Sales                3 60333.3333          86000
+Social               2      50000          75000
+HR                   1     100000         100000
+
+SQL> select department,sum(salary) as total_salary from Employee group by Department having sum(salary)>60000;
+
+DEPART TOTAL_SALARY
+------ ------------
+Sales        181000
+Social       100000
+HR           100000
+
+SQL>

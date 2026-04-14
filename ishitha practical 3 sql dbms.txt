@@ -1,0 +1,522 @@
+
+SQL*Plus: Release 18.0.0.0.0 - Production on Tue Feb 10 05:52:00 2026
+Version 18.4.0.0.0
+
+Copyright (c) 1982, 2018, Oracle.  All rights reserved.
+
+Enter user-name:
+ERROR:
+ORA-01017: invalid username/password; logon denied
+
+
+Enter user-name: system
+Enter password:
+Last Successful login time: Tue Feb 03 2026 11:02:40 +05:30
+
+Connected to:
+Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
+
+SQL> drop table info;
+drop table info
+           *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+SQL> create table Department(dept_id int primary key,dept_name varchar(38) unique not null,location varchar(38));
+
+Table created.
+
+SQL> create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age>=18),dept_id int, admission_date int not null,, foreign kry (dept_id) refernces Department(dept_id));
+create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age>=18),dept_id int, admission_date int not null,, foreign kry (dept_id) refernces Department(dept_id))
+                                                                                                                                                                             *
+ERROR at line 1:
+ORA-00904: : invalid identifier
+
+
+SQL> create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age>=18),dept_id int, admission_date date not null,foreign key (dept_id) refernces Department(dept_id));
+create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age>=18),dept_id int, admission_date date not null,foreign key (dept_id) refernces Department(dept_id))
+                                                                                                                                                                                                    *
+ERROR at line 1:
+ORA-00905: missing keyword
+
+
+SQL> create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age>=18),dept_id int, admission_date int not null,foreign key (dept_id) refernces Department(dept_id));
+create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age>=18),dept_id int, admission_date int not null,foreign key (dept_id) refernces Department(dept_id))
+                                                                                                                                                                                                   *
+ERROR at line 1:
+ORA-00905: missing keyword
+
+
+SQL> create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age>=18),dept_id int, admission_date int date not null,foreign key (dept_id) refernces Department(dept_id));
+create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age>=18),dept_id int, admission_date int date not null,foreign key (dept_id) refernces Department(dept_id))
+                                                                                                                                                                    *
+ERROR at line 1:
+ORA-00907: missing right parenthesis
+
+
+SQL> create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age >= 18),dept_id int, admission_date int not null,foreign key (dept_id) refernces Department(dept_id));
+create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age >= 18),dept_id int, admission_date int not null,foreign key (dept_id) refernces Department(dept_id))
+                                                                                                                                                                                                     *
+ERROR at line 1:
+ORA-00905: missing keyword
+
+
+SQL> reate table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age >= 18),dept_id int, admission_date int not null,foreign key (dept_id) references Department(dept_id));
+SP2-0734: unknown command beginning "reate tabl..." - rest of line ignored.
+SQL> create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age >= 18),dept_id int, admission_date int not null,foreign key (dept_id) references Department(dept_id));
+
+Table created.
+
+SQL> drop table info;
+drop table info
+           *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+SQL> create table Department(dept_id int primary key,dept_name varchar(38) unique not null,location varchar(38));
+create table Department(dept_id int primary key,dept_name varchar(38) unique not null,location varchar(38))
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object
+
+
+SQL> drop table;
+drop table
+         *
+ERROR at line 1:
+ORA-00903: invalid table name
+
+
+SQL> drop table department;
+drop table department
+           *
+ERROR at line 1:
+ORA-02449: unique/primary keys in table referenced by foreign keys
+
+
+SQL> drop table student;
+
+Table dropped.
+
+SQL> drop table department;
+
+Table dropped.
+
+SQL> create table Department(dept_id int primary key,dept_name varchar(38) unique not null,location varchar(38));
+
+Table created.
+
+SQL> create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age >= 18),dept_id int, admission_date int not null,foreign key (dept_id) references Department(dept_id));
+
+Table created.
+
+SQL> insert into Department values(1,'Computer Engg','Pune');
+
+1 row created.
+
+SQL> insert into Department values(2,'Mechanical Engg','Mumbai');
+
+1 row created.
+
+SQL> insert into Department values(3,'Mechanical Engg','Banglore');
+insert into Department values(3,'Mechanical Engg','Banglore')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SYSTEM.SYS_C008120) violated
+
+
+SQL> insert into Department values(3,'Civil Engg','Banglore');
+
+1 row created.
+
+SQL> desc info;
+ERROR:
+ORA-04043: object info does not exist
+
+
+SQL> desc info Department;
+Usage: DESCRIBE [schema.]object[@db_link]
+SQL> desc Department;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ DEPT_ID                                   NOT NULL NUMBER(38)
+ DEPT_NAME                                 NOT NULL VARCHAR2(38)
+ LOCATION                                           VARCHAR2(38)
+
+SQL> select *from Department;
+
+   DEPT_ID DEPT_NAME
+---------- --------------------------------------
+LOCATION
+--------------------------------------
+         1 Computer Engg
+Pune
+
+         2 Mechanical Engg
+Mumbai
+
+         3 Civil Engg
+Banglore
+
+
+SQL> create table Department(dept_id int primary key,dept_name varchar(20) unique not null,location varchar(15));
+create table Department(dept_id int primary key,dept_name varchar(20) unique not null,location varchar(15))
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object
+
+
+SQL> alter table department
+  2
+SQL> drop table student;
+
+Table dropped.
+
+SQL> drop table department;
+
+Table dropped.
+
+SQL> create table Department(dept_id int primary key,dept_name varchar(20) unique not null,location varchar(20));
+
+Table created.
+
+SQL> create table Student(student_id int primary key,student_name varchar(38) not null, email varchar(38) unique, age int check(age >= 18),dept_id int, admission_date int not null,foreign key (dept_id) references Department(dept_id));
+
+Table created.
+
+SQL> insert into Department values(1,'Computer Engg','Pune');
+
+1 row created.
+
+SQL> insert into Department values(2,'Mechanical Engg','Mumbai');
+
+1 row created.
+
+SQL> insert into Department values(3,'Mechanical Engg','Banglore');
+insert into Department values(3,'Mechanical Engg','Banglore')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SYSTEM.SYS_C008129) violated
+
+
+SQL> insert into Department values(3,'Civil Engg','Banglore');
+
+1 row created.
+
+SQL> desc Department;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ DEPT_ID                                   NOT NULL NUMBER(38)
+ DEPT_NAME                                 NOT NULL VARCHAR2(20)
+ LOCATION                                           VARCHAR2(20)
+
+SQL> select *from Department;
+
+   DEPT_ID DEPT_NAME            LOCATION
+---------- -------------------- --------------------
+         1 Computer Engg        Pune
+         2 Mechanical Engg      Mumbai
+         3 Civil Engg           Banglore
+
+SQL> insert into Student(101,'Ishitha Reddy','ishitha@gmail.com',20,1,'29 jan 2019');
+insert into Student(101,'Ishitha Reddy','ishitha@gmail.com',20,1,'29 jan 2019')
+                    *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword
+
+
+SQL> insert into Student values(101,'Ishitha Reddy','ishitha@gmail.com',20,1,'29 jan 2019');
+insert into Student values(101,'Ishitha Reddy','ishitha@gmail.com',20,1,'29 jan 2019')
+                                                                        *
+ERROR at line 1:
+ORA-01722: invalid number
+
+
+SQL> insert into Student values(101,'Ishitha Reddy','ishitha@gmail.com',20,1,29-02-2019);
+
+1 row created.
+
+SQL> insert into Student values(102,'Utkarsh','utkarsh@gmail.com',17,19-05-2019);
+insert into Student values(102,'Utkarsh','utkarsh@gmail.com',17,19-05-2019)
+            *
+ERROR at line 1:
+ORA-00947: not enough values
+
+
+SQL> insert into Student values(102,'Utkarsh','utkarsh@gmail.com',21,2,19-05-2019);
+
+1 row created.
+
+SQL> insert into Student values(102,'Utkarsh','utkarsh@gmail.com',18,2,19-05-2019);
+insert into Student values(102,'Utkarsh','utkarsh@gmail.com',18,2,19-05-2019)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (SYSTEM.SYS_C008133) violated
+
+
+SQL> insert into Student values(103,'Raj','raj@gmail.com',18,1,19-05-2019);
+
+1 row created.
+
+SQL> insert into Student values(104,'Shivani','shivani@gmail.com',17,19-05-2019);
+insert into Student values(104,'Shivani','shivani@gmail.com',17,19-05-2019)
+            *
+ERROR at line 1:
+ORA-00947: not enough values
+
+
+SQL> insert into Student values(104,'Shivani','shivani@gmail.com',17,2,19-05-2019);
+insert into Student values(104,'Shivani','shivani@gmail.com',17,2,19-05-2019)
+*
+ERROR at line 1:
+ORA-02290: check constraint (SYSTEM.SYS_C008132) violated
+
+
+SQL> insert into Student values(104,'Shivani','shivani@gmail.com',20,2,19-05-2019);
+
+1 row created.
+
+SQL> select *from Student;
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       101 Ishitha Reddy
+ishitha@gmail.com                              20          1          -1992
+
+       102 Utkarsh
+utkarsh@gmail.com                              21          2          -2005
+
+       103 Raj
+raj@gmail.com                                  18          1          -2005
+
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       104 Shivani
+shivani@gmail.com                              20          2          -2005
+
+
+SQL> update Student set age=age+1 where student_id=103;
+
+1 row updated.
+
+SQL> select *from Student;
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       101 Ishitha Reddy
+ishitha@gmail.com                              20          1          -1992
+
+       102 Utkarsh
+utkarsh@gmail.com                              21          2          -2005
+
+       103 Raj
+raj@gmail.com                                  19          1          -2005
+
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       104 Shivani
+shivani@gmail.com                              20          2          -2005
+
+
+SQL> update Student set student_name=Ishitha where student_id=101;
+update Student set student_name=Ishitha where student_id=101
+                                *
+ERROR at line 1:
+ORA-00904: "ISHITHA": invalid identifier
+
+
+SQL> insert into Student values(105,'Parvathi','parvathi@gmail.com',22,3,19-02-2020);
+
+1 row created.
+
+SQL> delete from Student where age<20;
+
+1 row deleted.
+
+SQL> select *from Student where student_name like 'I%';
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       101 Ishitha Reddy
+ishitha@gmail.com                              20          1          -1992
+
+
+SQL> select *from Student;
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       101 Ishitha Reddy
+ishitha@gmail.com                              20          1          -1992
+
+       102 Utkarsh
+utkarsh@gmail.com                              21          2          -2005
+
+       104 Shivani
+shivani@gmail.com                              20          2          -2005
+
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       105 Parvathi
+parvathi@gmail.com                             22          3          -2003
+
+
+SQL> select *from Student where student_name like '%';
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       101 Ishitha Reddy
+ishitha@gmail.com                              20          1          -1992
+
+       102 Utkarsh
+utkarsh@gmail.com                              21          2          -2005
+
+       104 Shivani
+shivani@gmail.com                              20          2          -2005
+
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       105 Parvathi
+parvathi@gmail.com                             22          3          -2003
+
+
+SQL> select *from Student where student_name like 'U%';
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       102 Utkarsh
+utkarsh@gmail.com                              21          2          -2005
+
+
+SQL> select upper(student_name) as name_in_caps,length(student_name) as name_length from Student;
+
+NAME_IN_CAPS                           NAME_LENGTH
+-------------------------------------- -----------
+ISHITHA REDDY                                   13
+UTKARSH                                          7
+SHIVANI                                          7
+PARVATHI                                         8
+
+SQL> select student_name from Student where dept_id = 1 union select student_name from Student where age > 19;
+
+STUDENT_NAME
+--------------------------------------
+Ishitha Reddy
+Parvathi
+Shivani
+Utkarsh
+
+SQL> select student_name from Student where dept_id = 1 union select student_name from Student where age > 20;
+
+STUDENT_NAME
+--------------------------------------
+Ishitha Reddy
+Parvathi
+Utkarsh
+
+SQL> grant select ,insert on Student to user1;
+grant select ,insert on Student to user1
+                                   *
+ERROR at line 1:
+ORA-01917: user or role 'USER1' does not exist
+
+
+SQL> commit;
+
+Commit complete.
+
+SQL> insert into Student values(106,'Keshava','keshava@gmail.com',22,3,19-02-2020);
+
+1 row created.
+
+SQL> select *from Student;
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       101 Ishitha Reddy
+ishitha@gmail.com                              20          1          -1992
+
+       102 Utkarsh
+utkarsh@gmail.com                              21          2          -2005
+
+       104 Shivani
+shivani@gmail.com                              20          2          -2005
+
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       105 Parvathi
+parvathi@gmail.com                             22          3          -2003
+
+       106 Keshava
+keshava@gmail.com                              22          3          -2003
+
+
+SQL> rollback;
+
+Rollback complete.
+
+SQL> select *from Student;
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       101 Ishitha Reddy
+ishitha@gmail.com                              20          1          -1992
+
+       102 Utkarsh
+utkarsh@gmail.com                              21          2          -2005
+
+       104 Shivani
+shivani@gmail.com                              20          2          -2005
+
+
+STUDENT_ID STUDENT_NAME
+---------- --------------------------------------
+EMAIL                                         AGE    DEPT_ID ADMISSION_DATE
+-------------------------------------- ---------- ---------- --------------
+       105 Parvathi
+parvathi@gmail.com                             22          3          -2003
+
+
+SQL> truncate table Student;
+
+Table truncated.
+
+SQL> commit;
+
+Commit complete.
+
+SQL>
+SQL>
