@@ -1,0 +1,113 @@
+Enter user-name: system
+Enter password:
+Last Successful login time: Tue Apr 21 2026 11:37:55 +05:30
+
+Connected to:
+Oracle Database 18c Express Edition Release 18.0.0.0.0 - Production
+Version 18.4.0.0.0
+
+SQL> set serveroutput on;
+SQL> create table employee (emp_id int, emp_name varchar(10),salary int);
+
+Table created.
+
+SQL> insert into employee values(101,"Ishitha",20000);
+insert into employee values(101,"Ishitha",20000)
+                                *
+ERROR at line 1:
+ORA-00984: column not allowed here
+
+
+SQL> insert into employee values(101,'Ishitha',20000);
+
+1 row created.
+
+SQL> insert into employee values(102,'Utkarsh',50000);
+
+1 row created.
+
+SQL> insert into employee values(103,'Bhavani',31000);
+
+1 row created.
+
+SQL> insert into employee values(104,'Ashutosh',26000);
+
+1 row created.
+
+SQL> select *from employee;
+
+    EMP_ID EMP_NAME       SALARY
+---------- ---------- ----------
+       101 Ishitha         20000
+       102 Utkarsh         50000
+       103 Bhavani         31000
+       104 Ashutosh        26000
+
+SQL>
+SQL>
+SQL> CREATE OR REPLACE PROCEDURE emp_cursor_proc
+  2  IS
+  3  CURSOR emp_cursor IS
+  4  SELECT emp_id, emp_name, salary FROM employee;
+  5   v_id employee.emp_id%TYPE;
+  6  v_name employee.emp_name%TYPE;
+  7  v_salary employee.salary%TYPE;
+  8  BEGIN
+  9  OPEN emp_cursor;
+ 10  LOOP
+ 11  FETCH emp_cursor INTO v_id, v_name, v_salary;
+ 12  EXIT WHEN emp_cursor%NOTFOUND;
+ 13  DBMS_OUTPUT.PUT_LINE('ID: ' || v_id ||
+ 14  ' Name: ' || v_name ||
+ 15  ' Salary: ' || v_salary);
+ 16  END LOOP;
+ 17  CLOSE emp_cursor;
+ 18  END;
+ 19  /
+
+Procedure created.
+
+SQL> BEGIN
+  2  emp_cursor_proc;
+  3  END;
+  4  /
+ID: 101 Name: Ishitha Salary: 20000
+ID: 102 Name: Utkarsh Salary: 50000
+ID: 103 Name: Bhavani Salary: 31000
+ID: 104 Name: Ashutosh Salary: 26000
+
+PL/SQL procedure successfully completed.
+
+SQL> CREATE OR REPLACE FUNCTION total_salary
+  2  RETURN NUMBER
+  3  IS
+  4  CURSOR sal_cursor IS
+  5  SELECT salary FROM employee;
+  6  v_salary employee.salary%TYPE;
+  7  total NUMBER := 0;
+  8  BEGIN
+  9  OPEN sal_cursor;
+ 10  LOOP
+ 11  FETCH sal_cursor INTO v_salary;
+ 12  EXIT WHEN sal_cursor%NOTFOUND;
+ 13  total := total + v_salary;
+ 14  END LOOP;
+ 15  CLOSE sal_cursor;
+ 16  RETURN total;
+ 17  END;
+ 18  /
+
+Function created.
+
+SQL> declare
+  2  result number;
+  3  begin
+  4  result:=total_salary;
+  5  DBMS_OUTPUT.PUT_LINE('Total Salary:'||result);
+  6  End;
+  7  /
+Total Salary:127000
+
+PL/SQL procedure successfully completed.
+
+SQL>
